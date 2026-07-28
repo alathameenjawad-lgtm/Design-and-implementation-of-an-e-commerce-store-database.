@@ -1,0 +1,98 @@
+INSERT INTO categories (name, description) VALUES
+('Computers', 'Laptops, desktop computers and accessories'),
+('Smartphones', 'Smartphones and mobile accessories'),
+('Computer Accessories', 'Keyboards, mice, chargers and cables'),
+('Audio Devices', 'Headphones, microphones and speakers'),
+('Gaming Equipment', 'Controllers and gaming accessories');
+
+
+INSERT INTO users (full_name, email, phone, password_hash, role) VALUES
+('Bruce Wayne', 'BATMAN@techstore.com', '0791010101', 'hashed_pass_1', 'admin'),
+('Jawad Ali', 'jawad@gmail.com', '0792020202', 'hashed_pass_2', 'customer'),
+('Mera Mousa', 'mera@gmail.com', '0793030303', 'hashed_pass_3', 'customer'),
+('Besan Rami', 'besan@gmail.com', '0794040404', 'hashed_pass_4', 'customer'),
+('Sadeen Ahmad', 'sadeen@gmail.com', '0795050505', 'hashed_pass_5', 'customer'),
+('Mahmoud Malk', 'mahmoud@gmail.com', '0796060606', 'hashed_pass_6', 'customer'),
+('Heba Nader', 'heba@gmail.com', '0797070707', 'hashed_pass_7', 'customer'),
+('Malak Ashraf', 'malak@gmail.com', '0798080808', 'hashed_pass_8', 'customer');
+
+
+INSERT INTO products (category_id, name, description, price, stock_quantity, sku) VALUES
+(1, 'RTX 4070 Gaming Laptop', 'Powerful laptop for gaming and design', 1200.00, 10, 'PC-101'),
+(1, 'Core i5 Laptop', 'Laptop for daily use and studying', 550.00, 15, 'PC-102'),
+(1, '165Hz Gaming Monitor', '24-inch monitor for fast gaming', 180.00, 8, 'SCR-101'),
+(1, '10 Inch Tablet', 'Tablet for learning and entertainment', 220.00, 0, 'TAB-101'),
+(2, 'Advanced Android Phone', 'OLED display with a high-resolution camera', 450.00, 20, 'MOB-101'),
+(2, 'Budget Smartphone', 'Practical phone with a large battery', 130.00, 25, 'MOB-102'),
+(2, 'Smart Sports Watch', 'Tracks activity and is water resistant', 90.00, 12, 'WCH-101'),
+(2, 'Clear Phone Case', 'Strong case for phone protection', 10.00, 50, 'CAS-101'),
+(3, 'Mechanical Keyboard', 'Fast keyboard suitable for gaming', 75.00, 30, 'KEY-101'),
+(3, 'Wireless Gaming Mouse', 'Lightweight mouse with an accurate sensor', 45.00, 0, 'MOU-101'),
+(3, '65W Fast Charger', 'Fast charger for phones and devices', 25.00, 40, 'CHR-101'),
+(3, 'USB Type-C Cable', 'Durable two-meter cable', 8.00, 100, 'CAB-101'),
+(4, 'Wireless Headset', 'Comfortable headset with noise reduction', 110.00, 14, 'SND-101'),
+(4, 'USB Microphone', 'Microphone suitable for recording and streaming', 85.00, 9, 'MIC-101'),
+(4, 'Bluetooth Speaker', 'Portable and water-resistant speaker', 50.00, 18, 'SPK-101'),
+(4, 'Wireless Earbuds', 'Small earbuds with clear sound', 35.00, 22, 'EAR-101'),
+(5, 'Wireless Controller', 'Compatible with computers and gaming consoles', 60.00, 15, 'GAM-101'),
+(5, 'Gaming Headset', 'Gaming headset with built-in microphone', 40.00, 11, 'GAM-102'),
+(5, 'XL Mouse Pad', 'Large and smooth surface for mouse movement', 15.00, 35, 'GAM-103'),
+(5, 'Gaming Stand', 'Stand for organizing headset and controller', 20.00, 25, 'GAM-104');
+
+INSERT INTO orders (user_id, status, total_amount, shipping_address) VALUES
+(2, 'delivered', 1275.00, 'Amman - Al Madina Street'),
+(2, 'shipped', 125.00, 'Amman - Al Madina Street'),
+(3, 'delivered', 580.00, 'Irbid - University Street'),
+(3, 'cancelled', 450.00, 'Irbid - Eastern District'),
+(4, 'processing', 170.00, 'Zarqa - Prince Hassan Street'),
+(4, 'pending', 33.00, 'Zarqa - Army Street'),
+(5, 'delivered', 195.00, 'Amman - Khalda'),
+(6, 'shipped', 90.00, 'Salt - Downtown'),
+(6, 'pending', 60.00, 'Salt - Wadi Al Akrad Street'),
+(7, 'confirmed', 110.00, 'Aqaba - Corniche Street');
+
+INSERT INTO order_items (order_id, product_id, quantity, unit_price) VALUES
+(1, 1, 1, 1200.00),
+(1, 9, 1, 75.00),
+(2, 9, 1, 75.00),
+(2, 15, 1, 50.00),
+(3, 2, 1, 550.00),
+(3, 11, 1, 25.00),
+(3, 12, 1, 5.00),
+(4, 5, 1, 450.00),
+(5, 13, 1, 110.00),
+(5, 17, 1, 60.00),
+(6, 11, 1, 25.00),
+(6, 12, 1, 8.00),
+(7, 3, 1, 180.00),
+(7, 19, 1, 15.00),
+(8, 7, 1, 90.00),
+(9, 17, 1, 60.00),
+(10, 13, 1, 110.00),
+(1, 11, 1, 25.00),
+(2, 12, 2, 8.00),
+(3, 19, 2, 15.00),
+(5, 18, 1, 40.00),
+(7, 12, 2, 8.00),
+(8, 20, 1, 20.00),
+(9, 19, 1, 15.00),
+(10, 18, 1, 40.00);
+
+UPDATE orders
+SET total_amount = (
+    SELECT COALESCE(SUM(subtotal), 0)
+    FROM order_items
+    WHERE order_items.order_id = orders.id
+);
+
+INSERT INTO payments
+(order_id, payment_method, payment_status, amount, transaction_reference)
+VALUES
+(1, 'card', 'paid', 1300.00, 'PAY-2001'),
+(2, 'wallet', 'paid', 91.00, 'PAY-2002'),
+(3, 'bank_transfer', 'paid', 580.00, 'PAY-2003'),
+(4, 'card', 'refunded', 450.00, 'PAY-2004'),
+(5, 'cash', 'pending', 170.00, 'PAY-CASH-2005'),
+(7, 'card', 'paid', 203.00, 'PAY-CARD-2007'),
+(8, 'wallet', 'paid', 90.00, 'PAY-2008'),
+(10, 'cash', 'paid', 150.00, 'PAY-CASH-2010');

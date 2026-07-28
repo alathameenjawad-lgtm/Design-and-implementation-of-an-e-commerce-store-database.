@@ -1,0 +1,54 @@
+Design and implementation of an e-commerce store database.
+Designed by: Jawad Jafer Ibraheem Alathameen // Stud id: 420232222509
+
+                (( This project is contain a simple online shop database. ))
+
+
+we have  6 tables to keep track of everything we want :
+
+1) Users: Customers and admins names.
+2) Categories : What group it belongs to.
+3) Products: What you are selling.
+4) Orders : What customers buy
+5) Order Items: when, and how much it cost at that exact moment.
+6) Payments: The receipt and status of the money paid.
+
+
+                         (( RELATIONSHIP )) 
+
+
+
+Here is the relation between tables
+
+
+
+ users → orders              | One-to-Many |
+ categories → products       | One-to-Many |
+ orders → order_items        | One-to-Many |
+ products → order_items      | One-to-Many |
+ orders → payments           | One-to-One  |
+
+ 
+
+
+                        ((  HOW TO RUN THE PROJECT ))
+   
+
+
+This is a simple way how to run it:
+Just copy and paste the SQL files i gave it to you into Neon in this order:
+
+First Run ( final create statment.sql ) to build the empty structure.
+
+Second Run ( final insert statment.sql )  to fill it with test data and to fill the tables.
+
+
+
+                                ((  THE PROBLEM THAT ON MY WAY AND HOW TO SOLVE IT  ))
+
+
+The Problem is ::
+The code crashed at first because I had a few typos in our column names. Also, I forgot to add the payment reference codes, but the database wouldn't let me leave them blank.
+
+The Solution:
+I fixed the typos so all the column names match up perfectly. I had also added unique reference codes to the test payments, and now everything runs smoothly and with zero errores !!
